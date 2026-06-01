@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const order = {
+        totalBelanja: 1250000, // Rp 1.250.000
+        paymentMethod: "E-Wallet",
+        isMembershipActive: true,
+      };
+
+      let diskon = 0;
+      let rekomendasiKurir = "";
+
+      // Menggunakan teknik switch(true) untuk evaluasi kondisi dinamis
+      switch (true) {
+        // Kasus 1: Belanja super besar (Sultan) & menggunakan E-Wallet
+        case order.totalBelanja >= 1000000 &&
+          order.paymentMethod === "E-Wallet":
+          diskon = 0.2; // Diskon 20%
+          rekomendasiKurir = "Kurir Instan Prioritas (Gratis Ongkir)";
+          break;
+
+        // Kasus 2: Belanja besar dan berstatus Member aktif
+        case order.totalBelanja >= 500000 && order.isMembershipActive === true:
+          diskon = 0.15; // Diskon 15%
+          rekomendasiKurir = "Kurir Ekspedisi Reguler (Diskon Ongkir 50%)";
+          break;
+
+        // Kasus 3: Belanja menengah (antara 200rb sampai 500rb) tanpa melihat status member
+        case order.totalBelanja >= 200000 && order.totalBelanja < 500000:
+          diskon = 0.05; // Diskon 5%
+          rekomendasiKurir = "Kurir Reguler Berbayar";
+          break;
+
+        // Kasus 4: Kondisi khusus pengguna baru / metode Cash on Delivery (COD)
+        case order.paymentMethod === "COD":
+          diskon = 0; // Tidak ada diskon untuk COD demi keamanan risiko
+          rekomendasiKurir = "Kurir Khusus Mitra COD Langsung";
+          break;
+
+        // Default: Jika tidak memenuhi semua kriteria di atas (Belanja di bawah 200rb)
+        default:
+          diskon = 0;
+          rekomendasiKurir = "Kurir Standar Cargo / Hemat";
+      }
+
+      console.log(`Hasil Perhitungan:
+- Total Awal: Rp ${order.totalBelanja}
+- Potongan Diskon: ${diskon * 100}% (Hemat Rp ${order.totalBelanja * diskon})
+- Rekomendasi Pengiriman: ${rekomendasiKurir}
+`);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Data simulasi pengguna dan transaksi pada sistem web
+      const user = {
+        name: "Alex",
+        role: "Manager", // Pilihan: "Admin", "Manager", "Staff"
+        isVerified2FA: true, // Status autentikasi dua faktor
+        department: "Finance",
+      };
+
+      const transaction = {
+        id: "TX-99281",
+        amount: 75000000, // Rp 75.000.000
+        createdBy: "Budi",
+        status: "Pending",
+      };
+
+      // Logika if-else kompleks (Nested & Multi-kondisi)
+      if (user.isVerified2FA === false) {
+        console.log(
+          "Akses Ditolak: Anda harus mengaktifkan Autentikasi 2 Faktor (2FA) terlebih dahulu.",
+        );
+      } else {
+        // Jika 2FA sudah terpenuhi, cek tingkatan role
+        if (user.role === "Admin") {
+          console.log(
+            `Akses Diterima: Admin "${user.name}" dapat memproses semua jenis transaksi.`,
+          );
+        } else if (user.role === "Manager" && user.department === "Finance") {
+          // Manager finance memiliki batasan limit nominal
+          if (transaction.amount <= 50000000) {
+            console.log(
+              `Akses Diterima: Manager "${user.name}" menyetujui transaksi di bawah 50jt.`,
+            );
+          } else if (
+            transaction.amount > 50000000 &&
+            transaction.amount <= 100000000
+          ) {
+            console.log(
+              `Akses Tertunda: Transaksi > 50jt memerlukan konfirmasi tambahan dari Direksi.`,
+            );
+          } else {
+            console.log(
+              "Akses Ditolak: Nominal transaksi di luar batas limit maksimal Manager.",
+            );
+          }
+        } else if (
+          user.role === "Staff" &&
+          transaction.createdBy === user.name
+        ) {
+          // Staff hanya bisa mengubah atau memproses transaksinya sendiri (Ownership check)
+          if (transaction.status === "Draft") {
+            console.log(
+              "Akses Diterima: Staff dapat memperbarui dokumen transaksi milik sendiri.",
+            );
+          } else {
+            console.log(
+              "Akses Ditolak: Transaksi sudah dikunci dan sedang diproses.",
+            );
+          }
+        } else {
+          console.log(
+            "Akses Ditolak: Peran atau Departemen Anda tidak memiliki otoritas pada sistem ini.",
+          );
+        }
+      }
+    </script>
+  </body>
+</html>

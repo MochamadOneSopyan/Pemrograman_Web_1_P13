@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Pemilihan</h1>
+    <p id="hasil"></p>
+
+    <script>
+      let nilai = 95;
+
+      if (nilai >= 90) {
+        document.getElementById("hasil").innerHTML = "Nilai A";
+      } else if (nilai >= 80) {
+        document.getElementById("hasil").innerHTML = "Nilai B";
+      } else if (nilai >= 70) {
+        document.getElementById("hasil").innerHTML = "Nilai C";
+      } else if (nilai >= 60) {
+        document.getElementById("hasil").innerHTML = "Nilai D";
+      } else {
+        document.getElementById("hasil").innerHTML = "Nilai E";
+      }
+    </script>
+  </body>
+</html>

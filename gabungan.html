@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function cekStatusKelulusan(namaMahasiswa, nilaiUjian) {
+        // Jika nilai di bawah 70, fungsi langsung mengembalikan string tidak lulus
+        if (nilaiUjian < 70) {
+          return `${namaMahasiswa} dinyatakan TIDAK LULUS.`;
+        }
+
+        // Jika kondisi di atas tidak terpenuhi, baris ini dijalankan
+        return `${namaMahasiswa} dinyatakan LULUS dengan nilai ${nilaiUjian}.`;
+      }
+
+      // Memanggil fungsi gabungan
+      let laporanSatu = cekStatusKelulusan("Roni", 65);
+      let laporanDua = cekStatusKelulusan("Siti", 88);
+
+      console.log(laporanSatu);
+      console.log(laporanDua);
+    </script>
+  </body>
+</html>

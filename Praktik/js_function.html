@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      function nama() {
+        document.write("Ini dari function nama()");
+      }
+      nama(); // Memanggil fungsi nama()
+      function identitas(nama, alamat) {
+        document.write("<br>Nama: " + nama);
+        document.write("<br>Alamat: " + alamat);
+      }
+      identitas("Yans Piyan", "Jl. El Rumi No. 272");
+      function tanggal() {
+        let tanggal = new Date();
+        return tanggal;
+      }
+      let hasilTanggal = tanggal();
+      document.write("<br>Hasil Tanggal: " + hasilTanggal);
+    </script>
+  </body>
+</html>

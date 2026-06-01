@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // Fungsi menerima total belanja, lalu mengembalikan nilai setelah diskon
+      function hitungDiskon(totalBelanja) {
+        let diskon = 0.1; // Diskon 10%
+        let nilaiPotongan = totalBelanja * diskon;
+
+        return totalBelanja - nilaiPotongan; // Mengembalikan hasil akhir
+      }
+
+      // Hasil kembalian (return) dari fungsi disimpan ke dalam variabel baru
+      let totalAkhirAlex = hitungDiskon(500000);
+      let totalAkhirBudi = hitungDiskon(200000);
+
+      console.log(`Alex harus membayar: Rp ${totalAkhirAlex}`);
+      console.log(`Budi harus membayar: Rp ${totalAkhirBudi}`);
+    </script>
+  </body>
+</html>
